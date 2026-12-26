@@ -16,17 +16,14 @@ namespace com.tchars.TestesArquiteturais.ArchitectureTests
         [Fact]
         public void Todas_Controllers_Devem_Terminar_Em_Controller()
         {
-            // Arrange
             var types = _type;
 
-            // Act
             var result = types
                             .That().Inherit(typeof(ControllerBase))
                             .Should()
                             .HaveNameEndingWith("Controller")
                             .GetResult();
 
-            // Assert
             Assert.True(result.IsSuccessful);
         }
     }
